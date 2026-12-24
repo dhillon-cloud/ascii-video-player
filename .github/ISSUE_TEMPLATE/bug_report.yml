@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a playback, conversion or export problem
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the command, video dimensions and frame rate. Remove personal file paths.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Python version
