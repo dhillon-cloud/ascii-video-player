@@ -1,47 +1,74 @@
 # ASCII Video Player
 
-Turns any video into a moving picture made of text characters, in its original colours.
-The characters start scattered and fly together to form the first frame.
+![ASCII Video Player banner](assets/banner.png)
 
-![Demo](assets/demo.gif)
+Watch a video turn into moving text. Characters fly into place on the first
+frame, then follow the colours and brightness of the original footage.
+Play it in a window or export a silent MP4.
 
-## Run it
+![A moving loop drawn with violet and turquoise text](assets/ascii-demo.gif)
 
-You need Python 3.10 or newer.
+## Run the demo
 
-```bash
-python3 -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
-python -m pip install -r requirements.txt
-python ascii_video.py
+Use Python 3.10–3.12. From the project directory, create a virtual environment.
+
+```sh
+python -m venv .venv
 ```
 
-| Command | Result |
-|---|---|
-| `python ascii_video.py` | the included `sample.mp4` in colour |
-| `python ascii_video.py my.mp4 --cols 180` | your own video, more detail |
-| `python ascii_video.py --white` | white characters |
-| `python ascii_video.py --font-size 7` | smaller window |
-| `python ascii_video.py --loop` | repeat until Esc |
-| `python ascii_video.py --no-intro` | skip the flying characters |
-| `python ascii_video.py --save out.mp4` | also record the result (no sound) |
+Activate with `source .venv/bin/activate` on macOS or Linux, or
+`.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run
 
-Keys: **Space** pause, **R** restart, **Esc** quit.
+```sh
+python -m pip install -r requirements.txt
+python ascii_video.py --loop
+```
+
+**Space** pauses or resumes playback. **R** restarts the video and intro.
+**Esc** exits and finishes any open recording.
+
+## Use your own video
+
+```sh
+python ascii_video.py "my video.mp4" --cols 180
+python ascii_video.py "my video.mp4" --white --font-size 8
+python ascii_video.py "my video.mp4" --headless --no-intro --save art.mp4
+```
+
+| Option | Behaviour |
+| --- | --- |
+| `--cols` | Characters across the frame, 10–400. Default 140. |
+| `--font-size` | Font size, 4–40. Default 10. |
+| `--white` | Draw white text on black. |
+| `--loop` | Repeat playback until you quit. |
+| `--no-intro` | Start at the first video frame without the two-second intro. |
+| `--save out.mp4` | Record to a new MP4 file. Existing files are protected. |
+| `--headless` | Export without opening a window. Requires `--save` and excludes `--loop`. |
+
+The player uses video frames only. Audio is omitted from playback and exports.
+For smoother playback, try `--cols 80`. If the window is too large, reduce
+`--font-size`. Very dark scenes can be mistaken for black borders.
 
 ## How it works
 
-1. OpenCV reads a frame, and black bars are cropped off.
-2. The frame is shrunk so that one pixel equals one character.
-3. The pixel's brightness picks a character from `" .:-=+*#%@"`.
-4. The character is drawn in the pixel's original colour.
+![Cropped sample on the left and its ASCII rendering on the right](assets/comparison.png)
 
-NumPy builds each frame in one step instead of drawing characters one by one,
-which keeps playback smooth.
+OpenCV estimates the crop and contrast across the clip. Each resized pixel
+selects a character from ` .:-=+*#%@`. Pygame CE draws the glyphs once.
+NumPy applies the original colours and assembles each frame from the cached shapes.
 
-## Built with
+Read the [processing pipeline](docs/architecture.md) and
+[export benchmarks](docs/performance.md).
 
-Python, OpenCV, NumPy and pygame-ce.
+## Development
 
-## Credit
+Run `python -m pip install -e .` to install the `ascii-video` command.
+See [contributing](CONTRIBUTING.md) for tests and [changes](CHANGELOG.md)
+for recent updates. Future ideas include custom character palettes, seeking
+and webcam input.
+
+## Credits
 
 Inspired by [avishek-coding/Ascii-Pixel](https://github.com/avishek-coding/Ascii-Pixel).
+The default demo uses a procedurally generated colour loop.
+See the [rights notice](LICENSE).

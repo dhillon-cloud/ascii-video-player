@@ -1,0 +1,13 @@
+name: Feature request
+description: Suggest a change to ASCII Video Player
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What command or control would help?
