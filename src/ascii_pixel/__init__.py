@@ -1,1 +1,0 @@
-"""ASCII Pixel video player."""

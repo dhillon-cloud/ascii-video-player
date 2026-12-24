@@ -1,74 +1,42 @@
 # ASCII Video Player
 
-![ASCII Video Player banner](assets/banner.png)
+Play a video as coloured text or export it as a silent MP4. Each character
+takes its colour from the source frame and its shape from the brightness
+of the corresponding pixels.
 
-Watch a video turn into moving text. Characters fly into place on the first
-frame, then follow the colours and brightness of the original footage.
-Play it in a window or export a silent MP4.
+![A moving ring rendered in coloured ASCII characters](assets/ascii-demo.gif)
 
-![A moving loop drawn with violet and turquoise text](assets/ascii-demo.gif)
+## Run
 
-## Run the demo
-
-Use Python 3.10–3.12. From the project directory, create a virtual environment.
-
-```sh
-python -m venv .venv
-```
-
-Activate with `source .venv/bin/activate` on macOS or Linux, or
-`.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then run
+Use Python 3.10 or later. From the project directory, run
 
 ```sh
 python -m pip install -r requirements.txt
 python ascii_video.py --loop
 ```
 
-**Space** pauses or resumes playback. **R** restarts the video and intro.
-**Esc** exits and finishes any open recording.
+Omit the video path to play the bundled sample. Press **Space** to pause
+or resume, **R** to restart and **Esc** to quit.
 
-## Use your own video
+## Examples
 
 ```sh
-python ascii_video.py "my video.mp4" --cols 180
-python ascii_video.py "my video.mp4" --white --font-size 8
-python ascii_video.py "my video.mp4" --headless --no-intro --save art.mp4
+python ascii_video.py clip.mp4 --cols 180
+python ascii_video.py clip.mp4 --white --font-size 8
+python ascii_video.py clip.mp4 --headless --no-intro --save output.mp4
 ```
 
-| Option | Behaviour |
-| --- | --- |
-| `--cols` | Characters across the frame, 10–400. Default 140. |
-| `--font-size` | Font size, 4–40. Default 10. |
-| `--white` | Draw white text on black. |
-| `--loop` | Repeat playback until you quit. |
-| `--no-intro` | Start at the first video frame without the two-second intro. |
-| `--save out.mp4` | Record to a new MP4 file. Existing files are protected. |
-| `--headless` | Export without opening a window. Requires `--save` and excludes `--loop`. |
+Increase `--cols` for finer detail or reduce it for smoother playback.
+Use `--font-size` to change the window size.
 
-The player uses video frames only. Audio is omitted from playback and exports.
-For smoother playback, try `--cols 80`. If the window is too large, reduce
-`--font-size`. Very dark scenes can be mistaken for black borders.
+`--save` records playback, including the two-second intro. Choose a new
+filename to avoid overwriting an existing file. Use `--headless` to export
+without a window and `--no-intro` to keep the original frame count.
+Playback and export both omit audio.
 
-## How it works
+## Tests
 
-![Cropped sample on the left and its ASCII rendering on the right](assets/comparison.png)
-
-OpenCV estimates the crop and contrast across the clip. Each resized pixel
-selects a character from ` .:-=+*#%@`. Pygame CE draws the glyphs once.
-NumPy applies the original colours and assembles each frame from the cached shapes.
-
-Read the [processing pipeline](docs/architecture.md) and
-[export benchmarks](docs/performance.md).
-
-## Development
-
-Run `python -m pip install -e .` to install the `ascii-video` command.
-See [contributing](CONTRIBUTING.md) for tests and [changes](CHANGELOG.md)
-for recent updates. Future ideas include custom character palettes, seeking
-and webcam input.
-
-## Credits
-
-Inspired by [avishek-coding/Ascii-Pixel](https://github.com/avishek-coding/Ascii-Pixel).
-The default demo uses a procedurally generated colour loop.
-See the [rights notice](LICENSE).
+```sh
+python -m pip install pytest
+python -m pytest -q
+```
